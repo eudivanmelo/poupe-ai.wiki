@@ -103,7 +103,7 @@ Este define quatro classes de views no Django que lidam com a criação, atualiz
 
 ---
 
-### Exemplo de USO:
+### Exemplo de USO
 
 ```js
 const handleSubmitForm = (event) => {
