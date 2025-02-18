@@ -103,5 +103,59 @@ Este define quatro classes de views no Django que lidam com a criação, atualiz
 
 ---
 
+### Exemplo de USO:
+
+```js
+const handleSubmitForm = (event) => {
+  event.preventDefault(); // Impedir o envio padrão do formulário
+
+  const formData = new FormData(event.target);
+
+  fetch(event.target.action, {
+    method: "POST",
+    body: formData,
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+    },
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        alert("Conta criada com sucesso!");
+      } else {
+        alert("Erro ao criar conta: " + JSON.stringify(data.errors));
+      }
+    })
+    .catch((error) => console.error("Erro:", error));
+};
+
+// Simulando o comportamento de um modal para exibir detalhes da conta
+const showAccountDetails = (url) => {
+  fetch(url, {
+    method: "GET",
+    headers: { "X-Requested-With": "XMLHttpRequest" },
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        console.log("Nome da conta:", data.account.name);
+        console.log("Saldo:", data.account.balance);
+      } else {
+        alert("Erro ao carregar detalhes da conta");
+      }
+    })
+    .catch((error) => console.error("Erro:", error));
+};
+
+// Configurando o evento de envio de formulário
+document.getElementById("create-form").addEventListener("submit", handleSubmitForm);
+
+// Exemplo de como abrir o modal para ver detalhes de uma conta
+document.getElementById("view-account-button").addEventListener("click", () => {
+  const accountUrl = "/get-account-details";
+  showAccountDetails(accountUrl);
+});
+```
+
 ### Conclusão
 Essas views são úteis para criar APIs baseadas em Django para manipulação de objetos via AJAX. Elas fornecem uma maneira eficiente de criar, detalhar, atualizar e excluir objetos, retornando sempre uma resposta JSON. Você pode facilmente integrar essas views em seus projetos Django, especialmente quando precisar de uma interface web interativa, sem a necessidade de recarregar a página após cada operação.
